@@ -120,6 +120,3 @@ As it turns out we do not actually need to lose all the powerful mechanisms we l
 
 In recent years it has become very common to add Lua scripting support in various layers of the system layer, such as [wireplumber](https://pipewire.pages.freedesktop.org/wireplumber/), [libinput](https://wayland.freedesktop.org/libinput/doc/latest/lua-plugins.html), [Wayland compositors](https://codeberg.org/river/tinyrwm/src/branch/main/lua) among others.
 The powerful lesson learned in Arcan is that combining all of these things in the same API and scene graph gives the user tremendous amount of control, without the need to invent yet another sideband IPC. Indeed, input belongs into the same scene graph alongside video and audio.
-
-It's a shame that Wayland has created the sentiment, that security needs to diminish the level of tinkering that Linux was once so famous for.
-This alone has probably set back the year of the Linux desktop by 10 years, and will likely need as many years to repair.
