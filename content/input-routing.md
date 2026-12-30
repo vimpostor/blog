@@ -16,7 +16,7 @@ In X11 this was used towards great effect with [xdotool](https://github.com/jord
 
 KeepassXC lacked autotype support on Wayland [for a long time](https://github.com/keepassxreboot/keepassxc/issues/2281) and the [PR](https://github.com/keepassxreboot/keepassxc/pull/13359) that purportedly implements it, neither improves the security nor does it keep feature parity with X11. As it is impossible to receive the current [window title on Wayland](https://github.com/flatpak/xdg-desktop-portal/issues/304), there is no automatic password retrieval and the user has to search manually every time. At this point you might as well copy and paste back and forth like in the stone age.
 
-Many people have moved to use the browser extension as a workaround, but this comes with its own downsides.
+Many people have moved to use the browser extension as a workaround, but this comes with its own caveats.
 First of all this browser-centric view completely ignores that passwords also exist in desktop apps.
 But even then a browser extension does not make a great security model for a password manager.
 The [shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#element.shadowroot_and_the_mode_option) is not an actual security boundary, even when used in closed mode.
@@ -39,7 +39,6 @@ The much more substantial improvement though is that the autotype action does no
 As such in the following demo the window manager has been modified to randomly start spawning new windows as soon as the password autotype action is triggered.
 For demonstration purposes the autotype action has also been modified to type with a delay instead of instantly.
 On top of that the active keyboard is holding down the `f` key to prove that the new windows do indeed receive the active focus.
-
 Despite all of that chaos observe how the autotype input still reaches the intended window unharmed on the left.
 
 {% <video url="https://github.com/user-attachments/assets/752d61f3-6077-4aa0-a82d-3af839d0d02b"> %}{% </video> %}
@@ -69,7 +68,7 @@ This has actually far more implications than it seems at first glance.
 For one, there is no longer a reason to abort an autotype sequence, when a modifier key is [still being held](https://github.com/keepassxreboot/keepassxc-browser/issues/2588) by the user.
 But this also opens up many more possibilities as input can be routed arbitrarily quite similar to how audio is routed in a DAW, which makes for example [multiplayer input](#multiplayer-input) trivial to implement.
 
-Note that technically in X11 it was also possible for a client to send input directly to another client using `XSendEvent()`, but this [tainted the event](https://utcc.utoronto.ca/%7Ecks/space/blog/unix/XTwoWaysToSendEvents) as a synthetic event not coming from the main input route, which can be detected at the destination. As major toolkits slowly started ignoring synthetic events, the only way to send fake events remained via `XTest`, which takes the global input route again.
+Note that technically in X11 it was also possible for a client to send input directly to another client using `XSendEvent()`, but this [tainted the event](https://utcc.utoronto.ca/%7Ecks/space/blog/unix/XTwoWaysToSendEvents) as synthetic not coming from the main input route, which can be detected at the destination. As major toolkits slowly started ignoring synthetic events, the only way to send fake events remained via `XTest`, which takes the global input route again.
 Obviously allowing sending synthetic events to any client is a huge security risk, but X11 always was mechanism over policy.
 To play the devil's advocate a bit, you could have always solved these problems the same way that the gaping [security holes](https://gitlab.freedesktop.org/dbus/dbus/-/issues/171) in the combination of Flatpak with dbus are bandaged nowadays, i.e. with a [filtering proxy](https://github.com/flatpak/xdg-dbus-proxy) in-between.
 
