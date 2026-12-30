@@ -43,7 +43,7 @@ Despite all of that chaos observe how the autotype input still reaches the inten
 
 {% <video url="https://github.com/user-attachments/assets/752d61f3-6077-4aa0-a82d-3af839d0d02b"> %}{% </video> %}
 
-The password manager provides the password to the window manager over a message, which can inject it fairly trivially as a synthetic event into the target.
+The password manager provides the password to the window manager over a message, which can inject it fairly trivially as synthetic events into the target.
 For example the following snippet would send a key-down event for the `f` key.
 
 ```lua
