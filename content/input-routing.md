@@ -65,7 +65,7 @@ target_input(vid, t)
 The event will only be seen by the receiver client, which means we can route events arbitrarily in the scene graph.
 
 This has actually far more implications than it seems at first glance.
-For one, there is no longer a reason to abort an autotype sequence, when a modifier key is [still being held](https://github.com/keepassxreboot/keepassxc-browser/issues/2588) by the user.
+For one, there is no longer a reason to abort an autotype sequence, when a modifier key is [still being held](https://github.com/keepassxreboot/keepassxc/blob/e34978152a4acb1952a666ea03c28c6f1e996f96/src/autotype/xcb/AutoTypeXCB.cpp#L559) by the user.
 But this also opens up many more possibilities as input can be routed arbitrarily quite similar to how audio is routed in a DAW, which makes for example [multiplayer input](#multiplayer-input) trivial to implement.
 
 Note that technically in X11 it was also possible for a client to send input directly to another client using `XSendEvent()`, but this [tainted the event](https://utcc.utoronto.ca/%7Ecks/space/blog/unix/XTwoWaysToSendEvents) as synthetic not coming from the main input route, which can be detected at the destination. As major toolkits slowly started ignoring synthetic events, the only way to send fake events remained via `XTest`, which takes the global input route again.
